@@ -92,7 +92,6 @@
 
 <script>
     (function() {
-        // Получаем данные из сервера (переменные от Rails)
         let gameActive = <%= @game_active.to_json %>;
         let startTimestamp = <%= @start_time.to_i %>;
         let timerInterval = null;
@@ -127,10 +126,6 @@
             }
         }
 
-        // Запуск
         startTimer();
-
-        // Для отладки: выводим состояние в консоль (удалить после проверки)
-        console.log("Game active:", gameActive, "Start time:", startTimestamp);
     })();
 </script>

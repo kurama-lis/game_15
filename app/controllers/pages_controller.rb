@@ -7,5 +7,8 @@ class PagesController < ApplicationController
   def landing
     # Если пользователь уже залогинен — отправляем в игру
     redirect_to games_path if current_user
+
+    # Создаём пустого пользователя для формы регистрации
+    @user = User.new
   end
 end

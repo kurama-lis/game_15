@@ -3,6 +3,7 @@ Rails.application.routes.draw do
   post "/login", to: "sessions#create"
   delete "/logout", to: "sessions#destroy"
 
+  # Регистрация
   get "/signup", to: "registrations#new"
   post "/signup", to: "registrations#create"
 
@@ -13,12 +14,4 @@ Rails.application.routes.draw do
   get "games", to: "games#index"
   post "games/move", to: "games#move"
   post "games/new", to: "games#new_game"
-
-  # Выход
-  delete "/logout", to: "sessions#destroy"
-
-  post "games/new", to: "games#new_game"
-  post "games/move", to: "games#move"
-
 end
-

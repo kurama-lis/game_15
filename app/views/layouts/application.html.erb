@@ -1,76 +1,96 @@
 <!DOCTYPE html>
 <html>
-  <head>
-    <title><%= content_for(:title) || "Game 15 On Ruby" %></title>
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="application-name" content="Game 15 On Ruby">
-    <meta name="mobile-web-app-capable" content="yes">
-    <%= csrf_meta_tags %>
-    <%= csp_meta_tag %>
+<head>
+  <title><%= content_for(:title) || "Game 15 On Ruby" %></title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="application-name" content="Game 15 On Ruby">
+  <meta name="mobile-web-app-capable" content="yes">
+  <%= csrf_meta_tags %>
+  <%= csp_meta_tag %>
 
-    <%= yield :head %>
+  <%= yield :head %>
 
-    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
-    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+  <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+  <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
 
-    <link rel="icon" href="/icon.png" type="image/png">
-    <link rel="icon" href="/icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/icon.png">
+  <link rel="icon" href="/icon.png" type="image/png">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon.png">
 
-    <%# Includes all stylesheet files in app/assets/stylesheets %>
-    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
-    <%= javascript_include_tag "application", "data-turbo-track": "reload", type: "module" %>
+  <%# Includes all stylesheet files in app/assets/stylesheets %>
+  <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+  <%= javascript_include_tag "application", "data-turbo-track": "reload", type: "module" %>
 
-  </head>
+  <style>
+      /* Глобальные стили для flash-сообщений */
+      .flash-message {
+          position: fixed;
+          top: 20px;
+          left: 50%;
+          transform: translateX(-50%);
+          padding: 12px 24px;
+          border-radius: 40px;
+          z-index: 10001;
+          box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+          font-weight: bold;
+          animation: slideDown 0.3s ease-out;
+      }
 
-  <body>
-  <% if flash[:success] %>
-    <div class="flash-success" style="position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: #10b981; color: white; padding: 12px 24px; border-radius: 40px; z-index: 1000; box-shadow: 0 4px 10px rgba(0,0,0,0.2);">
-      <%= flash[:success] %>
-    </div>
-    <script>
-        setTimeout(() => document.querySelector('.flash-success').style.display = 'none', 3000);
-    </script>
-  <% end %>
+      @keyframes slideDown {
+          from {
+              opacity: 0;
+              transform: translateX(-50%) translateY(-20px);
+          }
+          to {
+              opacity: 1;
+              transform: translateX(-50%) translateY(0);
+          }
+      }
 
+      .flash-success { background: #10b981; color: white; }
+      .flash-alert { background: #ef4444; color: white; }
+      .flash-notice { background: #3b82f6; color: white; }
+  </style>
+</head>
 
-  <% if flash[:success] %>
-    <div class="flash-success" style="position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: #10b981; color: white; padding: 12px 24px; border-radius: 40px; z-index: 10001; box-shadow: 0 4px 10px rgba(0,0,0,0.2); font-weight: bold;">
-      <%= flash[:success] %>
-    </div>
-    <script>
-        setTimeout(() => {
-            const el = document.querySelector('.flash-success');
-            if (el) el.style.display = 'none';
-        }, 3000);
-    </script>
-  <% end %>
+<body>
+<% if flash[:success] %>
+  <div class="flash-message flash-success">
+    <%= flash[:success] %>
+  </div>
+  <script>
+      setTimeout(() => {
+          const el = document.querySelector('.flash-success');
+          if (el) el.style.display = 'none';
+      }, 3000);
+  </script>
+<% end %>
 
-  <% if flash[:alert] %>
-    <div class="flash-alert" style="position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: #ef4444; color: white; padding: 12px 24px; border-radius: 40px; z-index: 10001;">
-      <%= flash[:alert] %>
-    </div>
-    <script>
-        setTimeout(() => {
-            const el = document.querySelector('.flash-alert');
-            if (el) el.style.display = 'none';
-        }, 3000);
-    </script>
-  <% end %>
+<% if flash[:alert] %>
+  <div class="flash-message flash-alert">
+    <%= flash[:alert] %>
+  </div>
+  <script>
+      setTimeout(() => {
+          const el = document.querySelector('.flash-alert');
+          if (el) el.style.display = 'none';
+      }, 4000);
+  </script>
+<% end %>
 
-  <% if flash[:notice] %>
-    <div class="flash-notice" style="position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: #3b82f6; color: white; padding: 12px 24px; border-radius: 40px; z-index: 10001;">
-      <%= flash[:notice] %>
-    </div>
-    <script>
-        setTimeout(() => {
-            const el = document.querySelector('.flash-notice');
-            if (el) el.style.display = 'none';
-        }, 3000);
-    </script>
-  <% end %>
+<% if flash[:notice] %>
+  <div class="flash-message flash-notice">
+    <%= flash[:notice] %>
+  </div>
+  <script>
+      setTimeout(() => {
+          const el = document.querySelector('.flash-notice');
+          if (el) el.style.display = 'none';
+      }, 3000);
+  </script>
+<% end %>
 
-    <%= yield %>
-  </body>
+<%= yield %>
+</body>
 </html>

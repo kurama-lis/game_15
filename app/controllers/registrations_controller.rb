@@ -16,7 +16,19 @@ class RegistrationsController < ApplicationController
       session[:user_id] = @user.id
       redirect_to games_path, notice: "Регистрация успешна! Добро пожаловать!"
     else
-      render :new, status: :unprocessable_entity
+      # Формируем красивое flash-сообщение об ошибке
+      error_messages = []
+
+      if @user.errors[:nickname].any?
+        error_messages << "Никнейм '#{@user.nickname}' уже занят"
+      end
+
+      if @user.errors[:password].any?
+        error_messages << "Пароль: #{@user.errors[:password].first}"
+      end
+
+      flash[:alert] = error_messages.join(". ")
+      redirect_to root_path
     end
   end
 
